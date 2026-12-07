@@ -13,7 +13,6 @@ const app = express();
 
 const __dirname = path.resolve();
 
-// 1. Lightweight Health-Check endpoint directly at top for Render / Cron-job uptime pings
 app.get(["/api/health", "/health", "/ping"], (req, res) => {
   res.status(200).json({
     status: "ok",
@@ -22,7 +21,6 @@ app.get(["/api/health", "/health", "/ping"], (req, res) => {
   });
 });
 
-// middlewares
 app.use(express.json());
 // Allow single or multiple origins (comma-separated or single URL) + localhost
 const configuredOrigins = ENV.CLIENT_URL
